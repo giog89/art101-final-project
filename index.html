@@ -2,9 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>ART101 final project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Darkroom</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <script src="index.js" defer></script>
 </head>
+
 <body>
-  <h1>Our final project</h1>
+
+  <h1>The Darkroom</h1>
+
+  <p>Let's develope prints together. Check the </p>
+    <div id="items">
+        <!-- draggable lets the browser start dragging this element. -->
+        <div id="item-a" class="item" draggable="true">A</div>
+        <div id="item-b" class="item" draggable="true">B</div>
+    </div>
+    <div id="target">Drop an item here</div>
+    <p id="result" aria-live="polite">No item checked yet.</p>
+
 </body>
 </html>
