@@ -70,12 +70,41 @@ const images = [
   'images/img10.jpg'
 ];
 
-const randomIndex = Math.floor(Math.random() * images.length);
+const randomImage = images[
+  Math.floor(Math.random() * images.length)
+];
 
-const img = document.createElement("img");
+const overlay = document.createElement("div");
 
-img.src = images[randomIndex];
-img.alt = "Randomly selected image";
-img.style.display = "block";
+Object.assign(overlay.style, {
+    position: "fixed",
+    top: "0",
+    left: "0",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    zIndex: "9999",
+});
 
-document.body.appendChild(img);
+const img = document.createElement ("img");
+
+img.src = randomImage;
+
+Object.assign(img.style, {
+    objectFit: "contain",
+    borderRadius: "12px",
+});
+
+overlay.appendChild(img);
+
+overlay.addEventListener("click", () => {
+    overlay.remove();
+});
+
+documet.body.appendChild(overlay);
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === " ") {
+        
+    }
+})
