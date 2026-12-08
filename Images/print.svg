@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-  <!-- Placeholder photo for the print. Replace with the team's own drawing (keep the file name or update index.html). -->
-  <rect width="400" height="300" fill="#d9d9d9"/>
-  <circle cx="300" cy="80" r="38" fill="#f4f4f4"/>
-  <path d="M0 210 L90 110 L150 170 L230 80 L330 190 L400 140 L400 300 L0 300 Z" fill="#5a5a5a"/>
-  <path d="M0 240 L120 190 L220 230 L320 200 L400 225 L400 300 L0 300 Z" fill="#2e2e2e"/>
-  <rect x="70" y="200" width="8" height="45" fill="#111"/>
-  <circle cx="74" cy="190" r="24" fill="#1a1a1a"/>
-</svg>
