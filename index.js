@@ -50,3 +50,9 @@ $(".item").on("dragend", function () {
     draggedId = "";
     $("#target").removeClass("drag-over");
 });
+
+//to make the list image appear bigger when clicked. code reference: https://stackoverflow.com/a/20831269
+$('#list').click(function(){
+   var imgUrl = $(this).attr('data-largeimage');
+   $('#list').attr('src',imgUrl);
+});
