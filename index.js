@@ -128,6 +128,37 @@ $("#reset").on("click", function () {
     $("#result").text("Click the film tank to begin.");
 });
 
+<<<<<<< HEAD
 $(document).on("dragover drop", function (event) {
     event.preventDefault();
 });
+=======
+//to make the list image appear bigger when clicked. code reference: https://stackoverflow.com/a/20831269
+$('#list').click(function(){
+   var imgUrl = $(this).attr('data-largeimage');
+   $('#list').attr('src',imgUrl);
+});
+
+const images = [
+  'images/img1.jpg',
+  'images/img2.jpg',
+  'images/img3.jpg',
+  'images/img4.jpg',
+  'images/img5.jpg',
+  'images/img6.jpg',
+  'images/img7.jpg',
+  'images/img8.jpg',
+  'images/img9.jpg',
+  'images/img10.jpg'
+];
+
+const randomIndex = Math.floor(Math.random() * images.length);
+
+const img = document.createElement("img");
+
+img.src = images[randomIndex];
+img.alt = "Randomly selected image";
+img.style.display = "block";
+
+document.body.appendChild(img);
+>>>>>>> 2c788b1aff26d03813644b6197ff17068ad7dfbd
