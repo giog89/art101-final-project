@@ -34,6 +34,8 @@ p { line-height: 1.5; }
 #stopbath  { left: 14%; }
 #fixer     { left: 23%; }
 #hypoclear { left: 32%; top: 10%; height: 26%; }
+#water     { left: 47%; top: 8%; height: 28%; }
+#photoflo  { left: 59%; }
 
 .chemical.used { opacity: 0.35; cursor: default; }
 

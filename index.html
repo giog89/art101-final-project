@@ -27,6 +27,10 @@
          draggable="true" data-step="fixer">
     <img id="hypoclear" class="chemical" src="Images/web/hypo_clear.png" alt="Hypo Clear packet"
          draggable="true" data-step="hypoclear">
+    <img id="water" class="chemical" src="Images/web/water.png" alt="Water jug"
+         draggable="true" data-step="water">
+    <img id="photoflo" class="chemical" src="Images/web/photoflo.png" alt="Photo Flo bottle"
+         draggable="true" data-step="photoflo">
 
     <button id="tank" type="button" title="Take out your negative">
       <img src="Images/web/tank.png" alt="Film developing tank">
@@ -37,22 +41,19 @@
       <div id="paper">
         <img src="Images/print.svg" alt="Your print">
       </div>
-  <p>Let's develope prints together. Check the Film Processing list to start. </p>
-    <div id="items">
-        <!-- draggable lets the browser start dragging this element. -->
-        <div id="item-a" class="item" draggable="true"></div>
-        <div id="item-b" class="item" draggable="true">B</div>
     </div>
 
     <section id="process-list">
       <h2>Film Processing</h2>
       <table>
         <tr><th>Step</th><th>Chemical</th><th>Time</th></tr>
-        <tr id="row-tank"><td>0</td><td>Negative from tank</td><td>—</td></tr>
+        <tr id="row-tank"><td>0</td><td>Negative from tank</td><td>-</td></tr>
         <tr id="row-developer"><td>1</td><td>Developer</td><td>60 s</td></tr>
         <tr id="row-stopbath"><td>2</td><td>Stop Bath</td><td>30 s</td></tr>
         <tr id="row-fixer"><td>3</td><td>Fixer</td><td>2 min</td></tr>
         <tr id="row-hypoclear"><td>4</td><td>Hypo Clear</td><td>1 min</td></tr>
+        <tr id="row-water"><td>5</td><td>Water wash</td><td>5 min</td></tr>
+        <tr id="row-photoflo"><td>6</td><td>Photo Flo</td><td>30 s</td></tr>
       </table>
       <p id="result" aria-live="polite">Click the film tank to begin.</p>
       <button id="reset" type="button">Start a new print</button>

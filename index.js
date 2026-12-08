@@ -1,30 +1,38 @@
-let processOrder = ["developer", "stopbath", "fixer", "hypoclear"];
+let processOrder = ["developer", "stopbath", "fixer", "hypoclear", "water", "photoflo"];
 
 let chemicalNames = {
     developer: "Developer",
     stopbath: "Stop Bath",
     fixer: "Fixer",
-    hypoclear: "Hypo Clear"
+    hypoclear: "Hypo Clear",
+    water: "Water",
+    photoflo: "Photo Flo"
 };
 let liquidColors = {
     developer: "#f39a2b",
     stopbath: "#ee8fc8",
     fixer: "#f1b734",
-    hypoclear: "#6a5fc1"
+    hypoclear: "#6a5fc1",
+    water: "#7fd0f0",
+    photoflo: "#a9b4f5"
 };
 
 let stepMessages = {
     developer: "Your image is appearing! Next, stop the development.",
     stopbath: "Development stopped. Now make the print permanent.",
-    fixer: "The print is fixed and safe from light. One last rinse step.",
-    hypoclear: "Your print is finished! Hang it up to dry."
+    fixer: "The print is fixed and safe from light. Next, clear out the fixer.",
+    hypoclear: "Fixer cleared. Now wash the print with water.",
+    water: "Washed clean. Last step: Photo Flo so it dries without spots.",
+    photoflo: "Your print is finished! Hang it up to dry."
 };
 
 let paperClasses = {
     developer: "developed",
     stopbath: "developed",
     fixer: "fixed",
-    hypoclear: "finished"
+    hypoclear: "fixed",
+    water: "fixed",
+    photoflo: "finished"
 };
 
 let paperReady = false;
