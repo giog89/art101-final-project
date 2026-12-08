@@ -1,61 +1,137 @@
-// Shared by the handlers; an empty string means no item is being dragged.
-let draggedId = "";
-// Change this ID to choose which item matches.
-let expectedItemId = "item-a";
+let processOrder = ["developer", "stopbath", "fixer", "hypoclear", "water", "photoflo"];
 
-// Run this function when dragging starts on an .item element.
-$(".item").on("dragstart", function () {
-    // $(this) selects the dragged item; .attr("id") reads its HTML ID.
-    draggedId = $(this).attr("id");
+let chemicalNames = {
+    developer: "Developer",
+    stopbath: "Stop Bath",
+    fixer: "Fixer",
+    hypoclear: "Hypo Clear",
+    water: "Water",
+    photoflo: "Photo Flo"
+};
+let liquidColors = {
+    developer: "#f39a2b",
+    stopbath: "#ee8fc8",
+    fixer: "#f1b734",
+    hypoclear: "#6a5fc1",
+    water: "#7fd0f0",
+    photoflo: "#a9b4f5"
+};
+
+let stepMessages = {
+    developer: "Your image is appearing! Next, stop the development.",
+    stopbath: "Development stopped. Now make the print permanent.",
+    fixer: "The print is fixed and safe from light. Next, clear out the fixer.",
+    hypoclear: "Fixer cleared. Now wash the print with water.",
+    water: "Washed clean. Last step: Photo Flo so it dries without spots.",
+    photoflo: "Your print is finished! Hang it up to dry."
+};
+
+let paperClasses = {
+    developer: "developed",
+    stopbath: "developed",
+    fixer: "fixed",
+    hypoclear: "fixed",
+    water: "fixed",
+    photoflo: "finished"
+};
+
+let paperReady = false;
+let nextStep = 0;
+let draggedStep = "";
+
+$("#tank").on("click", function () {
+    paperReady = true;
+    $("#paper").addClass("exposed");
+    $("#row-tank").addClass("done");
+    $("#tank").prop("disabled", true);
+    $("#result").text("Paper exposed. Drag the first chemical onto the tray.");
 });
 
-// While an item is over the target, jQuery passes in the event details.
-$("#target").on("dragover", function (event) {
-    // Cancel the browser's default refusal to accept a drop.
+$(".chemical").on("dragstart", function (event) {
+    draggedStep = $(this).data("step");
+    event.originalEvent.dataTransfer.setData("text/plain", draggedStep);
+});
+
+$(".chemical").on("dragend", function () {
+    draggedStep = "";
+    $("#tray").removeClass("drag-over");
+});
+
+$("#tray").on("dragover", function (event) {
     event.preventDefault();
-    // Add the CSS class that highlights the target.
-    $("#target").addClass("drag-over");
+    $("#tray").addClass("drag-over");
 });
 
-// Clear the drag highlight when the item leaves the target.
-$("#target").on("dragleave", function () {
-    $("#target").removeClass("drag-over");
+$("#tray").on("dragleave", function () {
+    $("#tray").removeClass("drag-over");
 });
 
-// Run this function when an item is dropped on #target.
-// jQuery supplies event: information and controls for this drop.
-$("#target").on("drop", function (event) {
-    // Stop default actions such as opening a dropped image.
+$("#tray").on("drop", function (event) {
     event.preventDefault();
-    // Remove the CSS class that supplies the drag highlight.
-    $("#target").removeClass("drag-over");
+    $("#tray").removeClass("drag-over");
 
-    // Ignore drops that did not start on an .item element.
-    if (draggedId == "") {
+    if (draggedStep == "") {
         return;
     }
 
-    // Compare the saved ID with the expected item.
-    if (draggedId == expectedItemId) {
-        // .text(...) replaces the text inside #result.
-        $("#result").text("This item matches.");
+    if (paperReady == false) {
+        $("#result").text("There's no paper yet. Click the film tank first.");
+        return;
+    }
+
+    if (nextStep >= processOrder.length) {
+        $("#result").text("This print is already finished. Start a new print.");
+        return;
+    }
+
+    let expected = processOrder[nextStep];
+
+    if (draggedStep == expected) {
+        useChemical(draggedStep);
     }
     else {
-        $("#result").text("This item does not match. Try another.");
+        $("#result").text("Not yet! " + chemicalNames[expected] + " comes first.");
+        shakeBottle(draggedStep);
     }
 });
 
-// Clear the saved ID and highlight after a drop or canceled drag.
-$(".item").on("dragend", function () {
-    draggedId = "";
-    $("#target").removeClass("drag-over");
+function useChemical(step) {
+    $("#liquid").css("background-color", liquidColors[step]);
+    $("#paper").addClass(paperClasses[step]);
+    $("#row-" + step).addClass("done");
+    $("#" + step).addClass("used").attr("draggable", "false");
+    $("#result").text(stepMessages[step]);
+    nextStep = nextStep + 1;
+
+    if (nextStep == processOrder.length) {
+        $("#reset").show();
+    }
+}
+
+function shakeBottle(step) {
+    let bottle = $("#" + step);
+    bottle.removeClass("wrong");
+    setTimeout(function () {
+        bottle.addClass("wrong");
+    }, 10);
+}
+
+$("#reset").on("click", function () {
+    paperReady = false;
+    nextStep = 0;
+    $("#paper").removeClass("exposed developed fixed finished");
+    $("#liquid").css("background-color", "transparent");
+    $("#process-list tr").removeClass("done");
+    $(".chemical").removeClass("used wrong").attr("draggable", "true");
+    $("#tank").prop("disabled", false);
+    $("#reset").hide();
+    $("#result").text("Click the film tank to begin.");
 });
 
-//to make the list image appear bigger when clicked. code reference: https://stackoverflow.com/a/20831269
-$('#list').click(function(){
-   var imgUrl = $(this).attr('data-largeimage');
-   $('#list').attr('src',imgUrl);
+$(document).on("dragover drop", function (event) {
+    event.preventDefault();
 });
+<<<<<<< HEAD
 
 const images = [
   'images/img1.jpg',
@@ -108,3 +184,5 @@ document.addEventListener("keydown", (event) => {
         
     }
 })
+=======
+>>>>>>> 2b03a1ac4c5156433ecbaba4aab2fcea71a03057

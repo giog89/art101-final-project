@@ -11,21 +11,55 @@
 
 <body>
 
-  <h1>The Darkroom</h1>
+  <header>
+    <h1>The Darkroom</h1>
+    <p>Let's develop a print together. Take your negative from the film tank, then follow the
+      Film Processing list: drag each chemical onto the tray in the right order.</p>
+  </header>
 
-  <p>Let's develope prints together. Check the Film Processing list to start. </p>
-    <div id="items">
-        <!-- draggable lets the browser start dragging this element. -->
-        <div id="item-a" class="item" draggable="true"><img src="De/veloper.png">A</div>
-        <div id="item-b" class="item" draggable="true"><img src="stop/bath.png">B</div>
-        <div id="item-c" class="item" draggable="true"><img src="Fix/er.png">C</div>
-        <div id="item-d" class="item" draggable="true"><img src="hypo_cl/ear.png">D</div>
-        <div id="item-e" class="item" draggable="true"><img src="wa/ter.png">E</div>
-        <div id="item-f" class="item" draggable="true"><img src="ph/otoflo.png">F</div>
+  <main id="stage">
+
+    <img id="developer" class="chemical" src="Images/web/developer.png" alt="Developer bottle"
+         draggable="true" data-step="developer">
+    <img id="stopbath" class="chemical" src="Images/web/stopbath.png" alt="Stop Bath bottle"
+         draggable="true" data-step="stopbath">
+    <img id="fixer" class="chemical" src="Images/web/fixer.png" alt="Fixer bottle"
+         draggable="true" data-step="fixer">
+    <img id="hypoclear" class="chemical" src="Images/web/hypo_clear.png" alt="Hypo Clear packet"
+         draggable="true" data-step="hypoclear">
+    <img id="water" class="chemical" src="Images/web/water.png" alt="Water jug"
+         draggable="true" data-step="water">
+    <img id="photoflo" class="chemical" src="Images/web/photoflo.png" alt="Photo Flo bottle"
+         draggable="true" data-step="photoflo">
+
+    <button id="tank" type="button" title="Take out your negative">
+      <img src="Images/web/tank.png" alt="Film developing tank">
+    </button>
+
+    <div id="tray">
+      <div id="liquid"></div>
+      <div id="paper">
+        <img src="Images/print.svg" alt="Your print">
+      </div>
     </div>
-    <div id="target"><img src="ta/nk.png"></div>
-    <div id="list"><img src="li/st.png"></div>
-    <p id="result" aria-live="polite">No item checked yet.</p>
+
+    <section id="process-list">
+      <h2>Film Processing</h2>
+      <table>
+        <tr><th>Step</th><th>Chemical</th><th>Time</th></tr>
+        <tr id="row-tank"><td>0</td><td>Negative from tank</td><td>-</td></tr>
+        <tr id="row-developer"><td>1</td><td>Developer</td><td>60 s</td></tr>
+        <tr id="row-stopbath"><td>2</td><td>Stop Bath</td><td>30 s</td></tr>
+        <tr id="row-fixer"><td>3</td><td>Fixer</td><td>2 min</td></tr>
+        <tr id="row-hypoclear"><td>4</td><td>Hypo Clear</td><td>1 min</td></tr>
+        <tr id="row-water"><td>5</td><td>Water wash</td><td>5 min</td></tr>
+        <tr id="row-photoflo"><td>6</td><td>Photo Flo</td><td>30 s</td></tr>
+      </table>
+      <p id="result" aria-live="polite">Click the film tank to begin.</p>
+      <button id="reset" type="button">Start a new print</button>
+    </section>
+
+  </main>
 
 </body>
 </html>
